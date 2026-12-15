@@ -615,6 +615,67 @@ main.frame{margin-block-start:24px}
  .fcSelect select{font-size:1rem;letter-spacing:-.045em}
 }
 @media(hover:hover){.fcCard:hover{border-color:var(--blue);color:var(--ink)}}
+
+/* Keep the technical signal and the statistical forecast in the same left/right order. */
+.fcRelation{display:inline-flex;align-items:center;justify-content:center;font-size:.81rem;line-height:1.45;padding:3px 7px;border-radius:6px;background:#e9eff6;color:#455b77;font-weight:650;white-space:nowrap}
+.fcRelation.same{background:#e3edff;color:#1b4eb5}
+.fcRelation.opposite{background:#fff0d8;color:#915209}
+.fcCompare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;width:100%;margin:3px 0 7px}
+.fcCompare>span,.fcSource,.fcScore{display:flex;align-items:center}
+.fcCompare>span{gap:6px;justify-content:center;color:var(--muted);font-size:.875rem}
+.fcCompare>span+span{border-left:1px solid var(--line)}
+.fcCompare .flag{padding:2px 5px;font-size:.86rem;gap:2px}
+.fcCompare .ico{width:15px;height:15px}
+.fcCard .fcTarget{margin-top:auto;padding-top:9px;border-top:1px solid var(--weak)}
+.fcCard .fcBand{margin-top:10px}
+.fcCard:disabled{opacity:1;color:var(--muted)}
+.fcCard:disabled>.small{width:100%;margin-top:4px;padding-top:12px;border-top:1px solid var(--weak);text-align:center}
+.fcReason{padding:0 0 12px;margin:0 0 10px;border-bottom:1px solid var(--weak)}
+.fcReason p{margin:0 0 14px;font-weight:550}
+.fcSource,.fcScore{gap:9px;flex-wrap:wrap}
+.fcSource>span:last-child,.fcScore{font-size:.875rem;color:var(--muted)}
+.fcSource>span:last-child{margin-left:auto}
+.fcScore{margin-top:8px;font-weight:600}
+.fcScore b{margin-left:auto;color:var(--ink)}
+.fcScore b span{font-weight:500;color:var(--muted)}
+.fcEvidence .fcSource{margin-bottom:8px}
+.fcEvidence{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fcPastTrend{margin-top:10px}
+.fcOutcome .fcCompare{margin-top:12px;padding:10px 0;border-radius:9px;background:#f0f5fc}
+.fcJudgment div{font-weight:500;font-size:.85rem;color:var(--muted)}
+@media(min-width:781px){
+ .fcReason{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:25px;align-items:center}
+ .fcReason p{margin:0;grid-column:2;grid-row:1 / 3;line-height:1.65}
+}
+@media(max-width:780px){
+ .fcEvidence{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .fcCompare>span{gap:5px;font-size:.81rem}
+ .fcHorizon{gap:3px}
+ .fcRelation{font-size:.77rem;letter-spacing:-.015em;padding:2px 5px}
+ .fcCard .fcCompare{margin:0 0 8px}
+ .fcCard .fcTarget{padding-top:6px}
+ .fcCard .fcBand{margin:7px 0 4px}
+ .fcCard .fcDue{margin:4px 0 7px}
+ .fcScore,.fcSource{gap:6px}
+ .fcScore,.fcSource>span:last-child,.fcPastTrend.small{font-size:.81rem}
+ .fcSource .flag{font-size:.81rem;padding:1px 5px}
+ .fcReason p{font-size:.92rem;margin-bottom:12px}
+}
+@media(max-width:510px){
+ .fcCard .fcCompare>span{flex-direction:column;gap:3px;line-height:1.4}
+ .fcCard .fcCompare .flag{font-size:.83rem;min-width:55px;padding:1px 4px;justify-content:center}
+}
+@media(max-width:355px){
+ .fcRelation{font-size:.75rem;padding-inline:4px}
+ .fcCard .fcCompare .flag{min-width:50px;font-size:.8rem;padding-inline:2px}
+ .fcCard .fcCompare .ico{width:14px}
+ .fcSource,.fcScore{gap:4px}
+ .fcSource b{font-size:.91rem}
+ .fcSource>span:last-child,.fcScore{font-size:.77rem}
+ .fcScore b span{display:none}
+}
 </style>
 </head>
 <body>
@@ -725,7 +786,7 @@ main.frame{margin-block-start:24px}
      <button class="outline" id="fcSave"><svg class="ico" aria-hidden="true"><use href="#bookmark"/></svg><span>儲存這次</span></button>
     </div>
     <div id="fcStatus" class="small" role="status"></div>
-    <div class="fcCaption"><b>到期預估價 <span>USDT</span></b><span>點選時段查看區間</span></div>
+    <div class="fcCaption"><b>趨勢與預測對比</b><span>到期預估價 · USDT</span></div>
     <div id="fcCards" role="group" aria-label="選擇預測時長"></div>
     <div class="panel" id="fcDetails">
      <div id="fcSummary"></div>
@@ -745,7 +806,9 @@ main.frame{margin-block-start:24px}
    <p class="small fcPrivacy">每個幣種在此瀏覽器保留最近 12 組。開啟紀錄時會查詢已到期的結果，不必讓網頁一直開著。實際價格採到期前最後一個完整秒的幣安現貨收盤價。</p>
   </div>
   <details class="fine" id="fcHelp">
-   <summary>預測怎麼算？</summary>
+   <summary>如何比較趨勢與預測？</summary>
+   <p>趨勢沿用「行情」頁的多週期評分。30 分鐘、1 小時以 5 項動能指標計分，淨分達 +3 看多、−3 看空。4 小時、24 小時以 8 項趨勢策略計分，門檻為 +4 和 −4。未達門檻為觀望。</p>
+   <p>對比採用預測起算時同一幣種、同一週期的趨勢。若已開啟「納入未收盤 K 線」，標示「待收」的趨勢可能隨行情改變。這裡會保留起算時的判斷。兩邊都看多或都看空才算方向一致，並不保證到期結果。任一方觀望時會分開標示。</p>
    <p>四個時段共用同一筆幣安現貨報價。從報價時間往後加 30 分鐘、1 小時、4 小時、24 小時，不受日線收盤時間影響。重新進入分頁、換幣或按「重新預測」會建立新的一組，已儲存的數字保持不變。</p>
    <p>每個時段從最近最多 300 根同週期 K 線取已收盤資料。比對前 1、3、8 個週期的漲跌與近 8 個週期的波動，用 K 近鄰法找出最相似的 40 次，再計算當時往後一個週期的漲跌。起算前的價格以當時已收盤的 1 分鐘線（30 分鐘、1 小時）或 15 分鐘線（4、24 小時）取樣。</p>
    <p>這 40 次的漲跌中位數套用到本次起算價，得到到期預估價。上漲或下跌至少 24 次才標示看多或看空，其餘為觀望。參考區間取第 10 到第 90 百分位，描述相似案例的到期價格分布，不代表未來有 80% 機率落在區間內，也無法預測途中最高或最低價。</p>
@@ -826,7 +889,7 @@ main.frame{margin-block-start:24px}
    <div id="newsSources"></div>
   </details>
  </section>
- <footer><span>Pulse · 3.3</span><span id="footNote">幣安現貨 · 台北時間 · 僅供研究與模擬</span></footer>
+ <footer><span>Pulse · 3.4</span><span id="footNote">幣安現貨 · 台北時間 · 僅供研究與模擬</span></footer>
 </main>
 <dialog id="chatDialog" aria-labelledby="chatTitle">
  <div class="sectionRow"><h2 id="chatTitle">詢問 ChatGPT</h2><button class="iconBtn" data-close aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button></div>
@@ -920,7 +983,9 @@ function analyze(rows,tf){
   return out;
 }
 function votes(list){return list.length===13?list.slice(0,5):list}
-function overall(list){const v=votes(list),s=v.reduce((a,x)=>a+x.s,0);return Math.abs(s)>=(v.length===5?3:4)?Math.sign(s):0}
+function trendThreshold(n){return n===5?3:4}
+function trendDirection(score,n){return Math.abs(score)>=trendThreshold(n)?Math.sign(score):0}
+function overall(list){return trendDirection(scoreOf(list),votes(list).length)}
 
 function makeSignal(rows,k,live,now=Date.now()){
  const take=live?rows:rows.filter(r=>r.close<now);
@@ -1854,6 +1919,34 @@ function checkSettlement(raw,due,now){
  return +row[4]
 }
 
+// Capture only the score and its basis. The forecast never uses this signal as a model input.
+function trendAtForecast(t,history,at,includeLive){
+ if(!Array.isArray(history)||!history.length)return null;
+ const rows=history.filter(r=>r.t<=at);
+ if(!rows.length||end(rows).close<at-1)return null;
+ const r=makeSignal(rows,t.k,includeLive,at);
+ if(!r)return null;
+ return {k:t.k,s:r.s,score:r.score,counts:r.counts,t:r.t,live:r.live}
+}
+function readRecordedTrend(v,t,at){
+ // Older saved forecasts have no snapshot. Never substitute the current market signal.
+ if(!v||v.k!==t.k||!Array.isArray(v.counts)||v.counts.length!==3||
+    !v.counts.every(n=>Number.isInteger(n)&&n>=0)||typeof v.live!=='boolean')return null;
+ const [up,down,neutral]=v.counts,n=t.ms<=3600000?5:8;
+ if(up+down+neutral!==n||v.score!==up-down||v.s!==trendDirection(v.score,n))return null;
+ if(!Number.isSafeInteger(v.t)||v.t%t.ms!==0||v.live!==(v.t>at)||Math.abs(v.t-at)>t.ms)return null;
+ return {k:t.k,s:v.s,score:v.score,counts:[up,down,neutral],t:v.t,live:v.live}
+}
+function forecastAlignment(trend,prediction){
+ if(!trend||!prediction)return {key:'missing',text:'無法對比',note:'缺少同時段的資料，無法判斷方向是否一致。'};
+ const a=trend.s,b=prediction.direction;
+ if(!a&&!b)return {key:'neutral',text:'皆觀望',note:'兩邊都沒有明確方向，仍可能出現大幅波動。'};
+ if(!a)return {key:'trend-neutral',text:'趨勢觀望',note:'歷史相似案例偏'+(b>0?'漲':'跌')+'，目前技術指標還未達到'+dirName(b)+'門檻。'};
+ if(!b)return {key:'forecast-neutral',text:'預測觀望',note:'技術指標'+dirName(a)+'，但歷史相似案例未顯示明確的延續方向。'};
+ if(a!==b)return {key:'opposite',text:'方向相反',note:a>0?'趨勢看多，歷史相似案例偏跌，留意回調的可能。':'趨勢看空，歷史相似案例偏漲，留意反彈的可能。'};
+ return {key:'same',text:'方向一致',note:'技術指標與歷史相似案例都'+dirName(a)+'，仍需留意反轉風險。'}
+}
+
 // The live quote continues to tick. Predictions retain the quote that produced them.
 const fc={ticket:0,busy:false,waiting:false,view:'now',choice:'30m',snapshot:null,records:[],selected:0,checking:false,checkTicket:0,lastCheck:0};
 const fcStamp=at=>when(at).slice(0,5)+' '+when(at,'clock');
@@ -1900,14 +1993,14 @@ async function getFineHistory(sym,t){
 }
 async function startForecast(force){
  if(currentPage!=='forecast'||document.hidden)return;
- const sym=symbol,ticket=++fc.ticket;
+ const sym=symbol,ticket=++fc.ticket,includeLive=$('live').checked;
  fc.busy=true;fc.waiting=false;fc.snapshot=null;refreshLabel();
  fcNotice('正在比對 '+sym.slice(0,-4)+' 的歷史走勢…');
  try{
   if(Date.now()<pauseUntil){fcNotice('行情來源暫時限制查詢，請稍後重試。',true);return}
   const intervals=TFS.map(async t=>{
    const key=sym+t.k,a=klines[key];
-   if(force||failed[key]||!a||end(a).close<Date.now())await getBars(sym,t);
+   if(force||includeLive||failed[key]||!a||end(a).close<Date.now())await getBars(sym,t);
    return failed[key]?null:klines[key]
   });
   const [history,fine]=await Promise.all([
@@ -1921,7 +2014,8 @@ async function startForecast(force){
   const estimates=TFS.map((t,i)=>predictHorizon(t,q,history[i],fine[i<2?0:1]));
   const valid=estimates.filter(Boolean);
   if(!valid.length){fcNotice('無法取得足夠的歷史行情，請稍後重新預測。',true);return}
-  fc.snapshot={sym,at:q.at,base:q.c,estimates};
+  const trends=TFS.map((t,i)=>trendAtForecast(t,history[i],q.at,includeLive));
+  fc.snapshot={sym,at:q.at,base:q.c,estimates,trends};
   if(!estimates.some(e=>e?.k===fc.choice))fc.choice=valid[0].k;
   showForecast();
  }catch{
@@ -1944,7 +2038,8 @@ function forecastStatus(q){
  const s=fc.snapshot;
  const completed=s.estimates.filter(x=>x&&x.at<=Date.now()).length;
  const missing=s.estimates.some(x=>!x);
- const message=completed?'已有 '+completed+' 個時段到期。可儲存後核對或重新預測。':missing?'部分時段資料不足，可按「重新預測」再試。':'起算價已固定。按右上方「重新預測」可改用現價。';
+ const info=s.trends.some(t=>t?.live)?'趨勢含未收盤 K 線，保留起算時的訊號。':'趨勢與起算價已固定。點選時段查看判斷依據。';
+ const message=completed?'已有 '+completed+' 個時段到期。可儲存後核對或重新預測。':missing?'部分時段資料不足，可按「重新預測」再試。':info;
  const status=q?message:'報價中斷，目前顯示先前的預測。';
  if($('fcStatus').textContent!==status)$('fcStatus').textContent=status
 }
@@ -1953,6 +2048,30 @@ function forecastSaveLabel(){
  $('fcSave').disabled=!!saved;
  $('fcSave').querySelector('span').textContent=saved?'已儲存':'儲存這次'
 }
+function fcComparison(trend,p,archived=false){
+ const match=forecastAlignment(trend,p);
+ const unavailable=archived?'未記錄':'暫缺';
+ const left=trend?flag(trend.s):`<span class="flag flat">${unavailable}</span>`;
+ const right=p?flag(p.direction):'<span class="flag flat">暫缺</span>';
+ return {
+  label:`<span class="fcRelation ${match.key}">${match.text}</span>`,
+  signals:`<span class="fcCompare"><span class="fcTrend"><span>趨勢</span>${left}</span><span class="fcPrediction"><span>預測</span>${right}</span></span>`
+ }
+}
+function fcTrendTime(trend){
+ return trend.live?when(trend.t)+' 待收':when(trend.t)+' 收盤'
+}
+function fcTrendBasis(trend,p){
+ if(!trend)return '<div class="fcReason">同週期的趨勢資料不足，本次僅顯示預測。</div>';
+ const [bull,bear,watch]=trend.counts,threshold=trendThreshold(bull+bear+watch);
+ return `<div class="fcReason">
+  <p>${forecastAlignment(trend,p).note}</p>
+  <div class="fcSource"><b>${tfName(p.k)} 趨勢</b>${flag(trend.s)}<span>${fcTrendTime(trend)}</span></div>
+  <div class="fcScore"><span class="up">${bull} 多</span><span class="down">${bear} 空</span><span>${watch} 觀望</span>
+   <b>淨分 ${signed(trend.score,0)}<span>（門檻 ±${threshold}）</span></b>
+  </div>
+ </div>`
+}
 function showForecast(){
  const s=fc.snapshot;
  $('fcState').hidden=true;$('fcResult').hidden=false;
@@ -1960,9 +2079,9 @@ function showForecast(){
  $('fcTime').textContent=fcStamp(s.at)+' 台北時間';
  forecastSaveLabel();forecastStatus(quoteNow());
  $('fcCards').innerHTML=TFS.map((t,i)=>{
-  const p=s.estimates[i];
-  const head=`<span class="flex fcHorizon"><b>${PRED_LABELS[t.k]}</b>${p?flag(p.direction):''}</span>
-   <time class="fcDue" datetime="${new Date(s.at+t.ms).toISOString()}">${fcStamp(s.at+t.ms)} 到期</time>`;
+  const p=s.estimates[i],compare=fcComparison(s.trends[i],p);
+  const head=`<span class="flex fcHorizon"><b>${PRED_LABELS[t.k]}</b>${compare.label}</span>
+   <time class="fcDue" datetime="${new Date(s.at+t.ms).toISOString()}">${fcStamp(s.at+t.ms)} 到期</time>${compare.signals}`;
   if(!p)return `<button class="fcCard" disabled>${head}<span class="small">資料不足</span></button>`;
   return `<button class="fcCard" data-horizon="${t.k}" aria-controls="fcDetails">
    ${head}<span class="fcTarget"><b>${fcPrice(p.target,s.base)}</b>${fcMove(p.mid)}</span>
@@ -1995,10 +2114,12 @@ function chooseForecast(k){
  fc.choice=k;
  for(const b of $('fcCards').children)b.setAttribute('aria-pressed',b.dataset.horizon===k);
  const a=p.audit,range=[['區間下緣',p.low,p.lo],['預估中位價',p.target,p.mid],['區間上緣',p.high,p.hi]];
- const reason=p.direction===0?'漲、跌都未滿 24 次，方向不明，維持觀望。':(p.direction>0?'上漲':'下跌')+'達 '+(p.direction>0?p.up:p.down)+' 次，符合'+dirName(p.direction)+'門檻。';
+ const trend=s.trends[TFS.findIndex(t=>t.k===k)];
  $('fcSummary').innerHTML=`<div class="fcHeading flex"><h3>${PRED_LABELS[k]}後的參考區間</h3><span>USDT</span></div>
   <div class="fcRange">${range.map(([label,price,move])=>`<div><span>${label}</span><b>${fcPrice(price,s.base)}</b>${fcMove(move)}</div>`).join('')}</div>
-  <div class="fcEvidence"><div><b>相似的 ${PRED_K} 次走勢</b><p>上漲 ${p.up} 次、下跌 ${p.down} 次${p.flat?'、持平 '+p.flat+' 次':''}。${reason}</p>
+  ${fcTrendBasis(trend,p)}
+  <div class="fcEvidence"><div><div class="fcSource"><b>${tfName(k)} 預測</b>${flag(p.direction)}<span>${fcStamp(p.at)} 到期</span></div>
+  <p>相似的 ${PRED_K} 次走勢中，上漲 ${p.up} 次、下跌 ${p.down} 次${p.flat?'、持平 '+p.flat+' 次':''}。同方向滿 24 次才看多或看空。</p>
   <p class="small">從 ${p.n} 個歷史案例選出。區間取第 10 至 90 百分位，次數不等於未來勝率。</p></div>${fcDistribution(p)}</div>`;
  const el=$('fcAuditBody');
  if(!a||a.n<10){el.innerHTML='<p>可回測的歷史資料不足 10 次，暫不比較。</p>';return}
@@ -2020,12 +2141,13 @@ function readForecasts(sym){
   &&Array.isArray(s.estimates)&&s.estimates.length===TFS.length&&s.estimates.some(Boolean)
   &&s.estimates.every((p,i)=>p===null||(p&&p.k===TFS[i].k&&p.at===s.at+TFS[i].ms&&valid(p.target)&&valid(p.low)&&valid(p.high)
    &&p.low<=p.target&&p.target<=p.high&&[-1,0,1].includes(p.direction)&&(p.actual==null||valid(p.actual)&&p.at<=Date.now())))).slice(0,12)
+   .map(s=>({...s,trends:TFS.map((t,i)=>readRecordedTrend(s.trends?.[i],t,s.at))}))
 }
 function saveForecast(){
  const s=fc.snapshot;
  if(!s||s.sym!==symbol)return;
  const estimates=s.estimates.map(p=>p&&({k:p.k,at:p.at,direction:p.direction,target:p.target,low:p.low,high:p.high,actual:null}));
- const rows=[{sym:s.sym,base:s.base,at:s.at,estimates},...readForecasts(symbol).filter(r=>r.at!==s.at)].slice(0,12);
+ const rows=[{sym:s.sym,base:s.base,at:s.at,estimates,trends:s.trends},...readForecasts(symbol).filter(r=>r.at!==s.at)].slice(0,12);
  if(!saveLocal(fcKey(symbol),rows)){notify('瀏覽器無法儲存，請確認可使用本機儲存空間。');return}
  fc.records=rows;fc.selected=s.at;
  $('fcCount').textContent=rows.length;forecastSaveLabel();notify('已存到這個瀏覽器，可到「已儲存」核對結果。')
@@ -2044,19 +2166,23 @@ function listForecasts(){
 function showSaved(s){
  let due=0,checked=0,directional=0,right=0;
  $('fcRecordBase').innerHTML=`<span>${s.sym.slice(0,-4)} 起算價</span><b>${fmt(s.base)} USDT</b>`;
- $('fcOutcomes').innerHTML=s.estimates.map(p=>{
+ $('fcOutcomes').innerHTML=s.estimates.map((p,i)=>{
   if(!p)return '';
+  const trend=s.trends[i],compare=fcComparison(trend,p,true);
   const elapsed=p.at<=Date.now();
   if(elapsed)due++;
   let status='尚未到期',hit='',result='';
   if(p.actual){
    const v=evaluateForecast(p,s.base,p.actual);
    checked++;if(v.hit!==null){directional++;if(v.hit)right++}
-   status=fcPrice(p.actual,s.base);hit=v.hit===null?'觀望，不計方向':v.hit?'方向符合':'方向不符';
-   result=`<div class="fcJudgment">${hit} · ${v.inside?'區間內':'區間外'} · 誤差 ${fmt(v.error*100,2)}%</div>`
+   status=fcPrice(p.actual,s.base);hit=v.hit===null?'預測觀望':v.hit?'預測方向符合':'預測方向不符';
+   const relation=!trend?'':!trend.s?'趨勢觀望':!v.move?'到期持平':trend.s*v.move>0?'與趨勢同向':'與趨勢反向';
+   result=`<div class="fcJudgment">${relation?relation+' · ':''}${hit}<div>${v.inside?'區間內':'區間外'} · 誤差 ${fmt(v.error*100,2)}%</div></div>`
   }else if(elapsed)status=fc.checking?'核對中…':'等待核對';
-  return `<article class="panel fcOutcome"><div class="flex"><h3>${PRED_LABELS[p.k]}</h3>${flag(p.direction)}</div>
+  return `<article class="panel fcOutcome"><div class="flex"><h3>${PRED_LABELS[p.k]}</h3>${compare.label}</div>
    <div class="fcDue">${fcStamp(p.at)} 到期</div>
+   ${compare.signals}
+   <div class="small fcPastTrend">${trend?'趨勢依據 '+fcTrendTime(trend)+' · 淨分 '+signed(trend.score,0):'這筆紀錄未保存起算時的趨勢。'}</div>
    <div class="fcPair">
     <div><span>預估價</span><b>${fcPrice(p.target,s.base)}</b>${fcMove(p.target/s.base-1)}</div>
     <div><span>到期實價</span><b>${status}</b>${p.actual?fcMove(p.actual/s.base-1):''}</div>
@@ -2064,7 +2190,7 @@ function showSaved(s){
    <div class="small">參考區間 ${fcPrice(p.low,s.base)} – ${fcPrice(p.high,s.base)}</div>${result}</article>`
  }).join('');
  $('fcReport').textContent=(due?'已核對 '+checked+' / '+due+' 個到期時段。':'尚無到期時段。')+
-  (directional?'方向符合 '+right+' / '+directional+' 次。':'')+
+  (directional?'預測方向符合 '+right+' / '+directional+' 次。':'')+
   (due>checked&&!fc.checking?'部分到期價格尚未取得，請稍後再試。':'');
  $('fcCheck').hidden=due===0||checked===due;
  $('fcCheck').disabled=fc.checking;
