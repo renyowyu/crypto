@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eaf1f8">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="即時追蹤單一幣種、四個週期的多空訊號、支撐壓力、歷史相似走勢與 USDT 模擬交易。">
+<meta name="description" content="即時行情、四個週期的技術指標、USDT 模擬交易與 AI 解析。獨立新聞頁提供全球加密貨幣新聞、交易所公告及繁中翻譯。">
 <title>Pulse · 加密貨幣趨勢終端</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230c1c35'/%3E%3Cpath d='M4 23h8l5-13 6 20 4-10h9' fill='none' stroke='%2390c8ff' stroke-width='4'/%3E%3C/svg%3E">
 <style>:root{--page:#eaf1f8;--ink:#0c1c32;--muted:#52657b;--weak:#dce5ef;--line:#bdcddd;--blue:#235bdb;--blueBg:#e8f0ff;--up:#cc3447;--down:#007960;--redbg:#ffe9eb;--greenbg:#dbf5ed;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--r:16px;--pad:22px;--soft:#f2f6fb;--panel:#fbfdff;color-scheme:light}
@@ -42,14 +42,11 @@ h2,h3{gap:8px;letter-spacing:-.025em;line-height:1.3}h2{font-size:1.25rem}h3{fon
 #nav .frame{display:flex;gap:30px}
 #nav a{padding:13px 3px;gap:7px;color:var(--muted);font-weight:650;font-size:.94rem;border-bottom:3px solid transparent;margin-bottom:-1px}
 #nav a.chosen{border-color:var(--blue);color:var(--blue)}
-.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(345px,32%);gap:22px;margin-top:24px;align-items:start}
-section,.desk>*{min-width:0}
+section{min-width:0}
 #indicators .sectionRow{margin-top:0}
 #itimes{margin-bottom:12px;border:1px solid #d0ddeb;background:#e3ecf6}
 #itimes button{flex:1;padding:8px 0}
 @media(min-width:921px){
- #sim{grid-area:1 / 2}
- #indicators{grid-column:1/-1}
  #itimes{max-width:510px}
 }
 @media(max-width:420px){#itimes button{font-size:.8rem}}
@@ -59,8 +56,8 @@ section,.desk>*{min-width:0}
 .quoteHead{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .asset{position:relative;width:max-content;font-size:clamp(1.35rem,2vw,1.8rem);font-weight:800;letter-spacing:-.04em;gap:9px;line-height:1.2}
 .asset select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;appearance:none}
-#tickerName span{font-size:.7em;letter-spacing:-.025em;color:var(--muted);font-weight:650}
-#coinIcon{display:grid;place-items:center;font-weight:800;font-family:Arial,sans-serif;background:#ef8b12;color:white;border-radius:50%;width:1.4em;height:1.4em;font-size:1em;letter-spacing:-.045em}
+#tickerName span,#pageSymbol span{font-size:.7em;letter-spacing:-.025em;color:var(--muted);font-weight:650}
+#coinIcon,#pageIcon{display:grid;place-items:center;font-weight:800;font-family:Arial,sans-serif;background:#ef8b12;color:white;border-radius:50%;width:1.4em;height:1.4em;font-size:1em;letter-spacing:-.045em}
 .asset .ico{width:19px;height:19px;stroke-width:2.6}
 .small,.source,.instrument,.context,.fine,.note,footer,dialog p{color:var(--muted);font-size:.85rem}
 .instrument{margin-top:7px;font-size:.92rem}
@@ -197,9 +194,9 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
  button.primary:not(:disabled):hover,a.primary:hover,.lightBtn:hover{background:var(--blue);color:white}
  .seg button[aria-pressed=true]:hover{color:white}
 }
-@media(max-width:1120px){:root{--pad:17px}.desk{gap:15px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.spark{height:42px}.signal{gap:6px}.signal .score{gap:12px}.scenario{padding:16px}.scenarios{gap:10px}.reason{font-size:.82rem}th,td{padding:12px}}
+@media(max-width:1120px){:root{--pad:17px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.spark{height:42px}.signal{gap:6px}.signal .score{gap:12px}.scenario{padding:16px}.scenarios{gap:10px}.reason{font-size:.82rem}th,td{padding:12px}}
 @media(max-width:920px){
- .frame{width:min(94%,760px)}.desk{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
+ .frame{width:min(94%,760px)}
  #cards{grid-template-columns:repeat(4,minmax(0,1fr))}
  .signal .score{gap:5px}.signal{padding:11px 9px}
  .analysis{grid-template-columns:1fr}
@@ -220,7 +217,6 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
  #nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom);background:#f8fbfff5;border-top:1px solid var(--line);box-shadow:0 -6px 15px #213c5b0a}
  #nav .frame{gap:0;width:100%}#nav a{flex:1;flex-direction:column;gap:3px;padding:9px 0 7px;font-size:.79rem;line-height:1.45;border:0}
  #nav .ico{width:22px;height:22px}
- .desk{margin-top:12px;gap:20px}
  .quote{padding:16px 13px 10px}
  .quoteHead{gap:3px}
  .number{font-size:clamp(1.36rem,7.2vw,2.15rem)}
@@ -290,8 +286,6 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
 .moneyGrid span#floating,.moneyGrid span#mark{font-size:.91rem;color:inherit}
 .moneyGrid span#floating.up{color:var(--up)}
 .moneyGrid span#floating.down{color:var(--down)}
-.flash{animation:flash 1.3s}
-@keyframes flash{25%,60%{box-shadow:0 0 0 3px #366ff2,0 5px 20px #35509540}}
 @media(max-width:680px){
  #levelMode{margin:0 0 0 auto;font-size:.79rem;padding:7px 6px}
  .chartTools{gap:5px}
@@ -322,6 +316,150 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
 #riskWarning{font-size:.85rem;color:#924913;padding:9px 12px;margin:10px 0;border-radius:8px;background:#fff1db}
 #ladder p{font-size:.8rem}
 #addPlan{margin-bottom:3px}
+
+/* Each hash identifies one view. Keep all other panels out of layout and accessibility navigation. */
+html{scroll-behavior:auto;scroll-padding-top:0}
+main.frame{margin-block-start:24px}
+#content>section:focus{outline:none}
+#content[data-page=market]{max-width:1060px}
+#content[data-page=indicators],#content[data-page=news]{max-width:1110px}
+#content[data-page=sim]{max-width:916px}
+#content[data-page=research]{max-width:1140px}
+#instrumentBar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;border-bottom:1px solid var(--line);padding:0 2px 15px}
+#instrumentBar .number{font-size:1.5rem}
+#instrumentBar .asset{font-size:1.35rem}
+#instrumentBar .asset select{top:50%;transform:translateY(-50%);min-height:40px}
+#instrumentBar .toggle{padding:6px 0}
+#research .sectionRow{margin-top:0}
+#sim .form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:24px}
+.simInputs,.simResults{min-width:0}
+#estimate{margin-top:0}
+#sim .fee{margin-bottom:0}
+#simNote{margin:14px 0}
+#sim .position{margin-top:18px}
+#sim .darkHead{padding-inline:24px}
+#sim .fine{line-height:1.7}
+#sim #ladder{margin-top:0}
+#sim .fine summary{padding:4px 0}
+#market #cards{gap:13px}
+#nav a{justify-content:center}
+#newsTitle,.newsTop,.newsTopics,.newsControls,.searchBox,.publisher,.storyTools,.storyHead,.translateBtn{display:flex;align-items:center}
+.newsTop,.newsControls{justify-content:space-between;gap:14px}
+.newsTop{margin-bottom:20px}
+#newsTitle{font-size:clamp(1.4rem,2.1vw,1.84rem);letter-spacing:-.04em;gap:11px;line-height:1.4}
+#newsTitle .ico{color:var(--blue);stroke-width:1.65}
+#newsStatus{margin-top:6px}
+.searchBox{border:1px solid #aabed5;border-radius:11px;background:var(--panel);padding:0 13px;min-height:44px;min-width:280px;width:32%;gap:9px;color:var(--muted)}
+.searchBox input{flex:1;background:none;border:0;color:var(--ink);font-weight:500;line-height:1.25;padding:8px 0}
+.searchBox:focus-within{outline:2px solid var(--blue);outline-offset:-1px}
+.searchBox input:focus-visible{outline:0}
+.searchBox input::placeholder{color:var(--muted)}
+#categories{border:1px solid var(--line);background:#e0eaf5;max-width:565px}
+#categories button{min-height:37px;padding:6px 8px;flex:1;white-space:nowrap}
+#categories button[aria-pressed=true]{color:#fff;background:#122845}
+.newsControls{margin:16px 0 20px}
+.newsTopics{gap:8px}
+.newsTopics button{border:1px solid var(--line);background:#f8fbff;font-size:.85rem;line-height:1.25;border-radius:18px;color:#34475f;padding:7px 13px;min-height:34px;font-weight:650}
+.newsTopics button[aria-pressed=true]{background:var(--blueBg);color:#164ab9;border-color:#467ee9}
+#newsCount{white-space:nowrap}
+#newsNotice{margin:12px 0;background:#fff5dc;border:1px solid #f1d097;padding:8px 13px;color:#824517;font-size:.85rem;border-radius:10px}
+#newsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#newsList .empty{grid-column:1/-1;padding:48px 16px}
+#newsList .empty button{margin:15px auto 0}
+.story{display:flex;flex-direction:column;gap:12px;min-width:0;padding:19px 21px 12px;background:linear-gradient(132deg,#fff,#f7faff);border-radius:15px;align-self:stretch;overflow-wrap:anywhere}
+.storyHead{color:var(--muted);gap:9px;flex-wrap:wrap;line-height:1.3}
+.publisher{gap:8px;color:#273b55;font-weight:700;font-size:.93rem}
+.publisherIcon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#1d3559;font:700 .8rem Arial,sans-serif;color:white;letter-spacing:-.04em}
+.story.local .publisherIcon{background:#00745e}
+.story.notice .publisherIcon{background:#754608}
+.kindLabel,.cached,.translationTag{display:inline-block;background:var(--blueBg);color:#244fa9;border-radius:5px;font-size:.76rem;font-weight:650;padding:3px 6px}
+.local .kindLabel{color:#005c4c;background:#def2ed}
+.notice .kindLabel,.cached{background:#fff0d0;color:#88540e}
+.story time{margin-left:auto;font:500 .79rem var(--mono);letter-spacing:-.025em}
+.storyTitle{font-size:1.15rem;line-height:1.5;display:block;letter-spacing:-.012em}
+.storyTitle:lang(en){font-size:1.2rem;line-height:1.39;letter-spacing:-.021em}
+.storySummary{font-size:.96rem;color:#3c516b;line-height:1.6}
+.storyTools{gap:16px;padding:9px 0 0;border-top:1px solid var(--weak);margin-top:auto;min-height:44px;flex-wrap:wrap}
+.storyTools a,.translateBtn{font-size:.88rem;color:#1d52c6;font-weight:700;min-height:35px;display:inline-flex;align-items:center}
+.translateBtn{gap:5px;color:var(--blue);background:#e9f0ff;border-radius:7px;padding:5px 10px}
+.translateBtn .ico{width:17px;height:17px}
+.translateBtn[aria-pressed=true]{color:var(--ink);background:#e4ebf5}
+.storyTools .sourceLink{margin-left:auto;color:var(--ink)}
+.translationTag{align-self:flex-start;font-weight:550}
+.translationError{font-size:.85rem;color:#834f14}
+.translationError a{color:var(--blue);text-decoration:underline}
+#moreNews{margin:20px auto 0;min-width:210px;min-height:44px}
+#newsInfo{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;line-height:1.75}
+#newsInfo summary{width:max-content;max-width:100%}
+#newsInfo p{max-width:850px}
+#newsSources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 24px;max-width:740px}
+#newsSources>div{padding:4px 0;border-bottom:1px solid var(--line)}
+#newsSources>div b{color:#22364c}
+@media(hover:hover){.storyTitle a:hover,.storyTools a:hover{color:#164ab9;text-decoration:underline;text-underline-offset:3px}.seg button[aria-pressed=true]:hover{color:white}}
+@media(max-width:920px){
+ main.frame{margin-top:18px}
+ #nav .frame{gap:18px;justify-content:space-between}
+ #nav a{font-size:.9rem}
+ #market #cards{gap:9px}
+ .story{padding:15px}
+ .storyHead{gap:6px}.publisher{font-size:.86rem;gap:6px}.story time{font-size:.76rem}
+ #sim .form{padding:18px;gap:18px}
+ #sim .fields{gap:10px}
+ #sim .darkHead{padding-inline:18px}
+}
+@media(max-width:780px){
+ #newsList{grid-template-columns:minmax(0,1fr)}
+ #sim .form{display:block}
+ #estimate{margin-top:14px}
+ #sim #ladder{margin-top:0}
+ #sim .darkHead{padding-inline:18px}
+ #content[data-page=sim]{max-width:590px}
+}
+@media(max-width:680px){
+ main.frame{margin-top:14px}
+ #nav .frame{gap:0;justify-content:space-between}
+ #nav a{min-width:0;font-size:.77rem;white-space:nowrap;line-height:1.55;gap:4px}
+ #nav a.chosen{position:relative}
+ #nav a.chosen:before{content:"";position:absolute;top:0;width:52%;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
+ #nav .ico{width:20px;height:20px}
+ #instrumentBar{padding:5px 1px 13px;gap:4px;margin-bottom:13px}
+ #instrumentBar .asset{font-size:1.15rem}
+ #instrumentBar .toggle{font-size:.76rem;white-space:nowrap}
+ #instrumentBar .number{font-size:1.3rem;letter-spacing:-.04em}
+ #sim .form{padding:15px}
+ #sim .darkHead{padding-inline:15px}
+ #newsTitle{gap:8px;font-size:1.35rem}
+ .newsTop{display:block;margin:17px 0 12px}
+ #newsStatus{font-size:.79rem;margin-top:5px}
+ .searchBox{min-width:0;width:100%;margin-top:14px;min-height:42px}
+ #categories{gap:3px;padding:3px;max-width:none}
+ #categories button{font-size:.84rem;letter-spacing:-.02em;padding:7px 2px;flex:auto;min-height:36px}
+ .newsControls{gap:4px;margin:11px 0 15px}
+ .newsTopics{gap:6px}
+ .newsTopics button{font-size:.8rem;padding:6px 10px}
+ #newsCount{font-size:.78rem}
+ #newsList{gap:12px}
+ .story{padding:14px 15px 10px;gap:10px;border-radius:14px}
+ .storyTitle{font-size:1.06rem}
+ .storyTitle:lang(en){font-size:1.1rem;line-height:1.4}
+ .storyTools{gap:13px;padding-top:8px}
+ .storyTools a,.translateBtn{font-size:.85rem;min-height:37px}
+ .storySummary{font-size:.95rem}
+ .story time{font-size:.77rem}
+ #newsSources{grid-template-columns:1fr}
+}
+@media(max-width:374px){
+ #nav a{font-size:.75rem}
+ .newsTopics{gap:4px}
+ .newsTopics button{padding:6px 7px;font-size:.75rem}
+ .storyTools{gap:9px}.storyTools a,.translateBtn{font-size:.81rem}.translateBtn{padding:6px}
+ .story{padding:12px 12px 8px}.storyHead{gap:5px}.publisherIcon{width:23px;height:23px;font-size:.74rem}
+ .publisher{font-size:.8rem}
+ .kindLabel,.cached,.story time{font-size:.75rem}
+ #instrumentBar .asset{font-size:1.02rem}.toggle i{width:28px}.toggle input:checked+i:before{transform:translateX(9px)}
+ #sim .form{padding:12px}
+ #categories button{font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -342,12 +480,16 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
 <symbol id="chat" viewBox="0 0 24 24"><path d="M7 19H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-7l-5 3zM7 9h10M7 13h6"/></symbol>
+<symbol id="newspaper" viewBox="0 0 24 24"><path d="M5 21h14a2 2 0 002-2V3H7v16a2 2 0 11-4 0V8h4M11 7h6M11 11h6M11 15h3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M3 9h18M3 15h18"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="language" viewBox="0 0 24 24"><path d="M2 5h12M8 3v2m3.5 0Q10 13 3 16M5 9q2 4 6 6m1 6 4.5-12L21 21m-7-4h5"/></symbol>
 </defs>
 </svg>
 <header class="mast">
  <div class="frame flex">
   <a href="#market" class="brand" aria-label="Pulse 首頁"><span><svg class="ico"><use href="#pulse"/></svg></span>Pulse</a>
-  <span class="edition">市場終端</span>
+  <span class="edition" id="edition">市場終端</span>
   <div class="tools">
    <span id="linkState" class="feed">連線中</span>
    <button id="sub" class="subtle" aria-label="訂閱趨勢通知"><svg class="ico"><use href="#bell"/></svg><span>訂閱</span></button>
@@ -355,15 +497,19 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
   </div>
  </div>
 </header>
-<nav id="nav" aria-label="頁面導覽"><div class="frame">
+<nav id="nav" aria-label="功能分頁"><div class="frame">
  <a href="#market" class="chosen"><svg class="ico"><use href="#pulse"/></svg>行情</a>
  <a href="#indicators"><svg class="ico"><use href="#bars"/></svg>技術指標</a>
  <a href="#sim"><svg class="ico"><use href="#trade"/></svg>模擬交易</a>
  <a href="#research"><svg class="ico"><use href="#chip"/></svg>AI 解析</a>
+ <a href="#news"><svg class="ico"><use href="#newspaper"/></svg>新聞消息</a>
 </div></nav>
 <noscript>請使用開啟 JavaScript 的瀏覽器查看即時行情。</noscript>
-<main class="frame">
- <div class="desk">
+<main class="frame" id="content">
+ <div id="instrumentBar" hidden>
+  <label class="asset"><span id="pageIcon" aria-hidden="true"></span><span id="pageSymbol"></span><svg class="ico"><use href="#down"/></svg><select id="pair" aria-label="選擇分析幣種"></select></label>
+  <span id="pageQuote" class="number"></span>
+ </div>
  <section id="market" aria-label="即時行情">
   <div class="panel quote">
    <div class="quoteHead">
@@ -393,7 +539,7 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
   <div class="sectionRow"><h2>多週期趨勢</h2><label class="toggle"><input type="checkbox" id="live"><i></i>納入未收盤 K 線</label></div>
   <div id="cards"></div>
  </section>
- <section id="indicators">
+ <section hidden id="indicators" aria-label="技術指標">
   <div class="sectionRow"><h2>技術指標</h2><span class="context"></span></div>
   <div id="itimes" class="seg" role="group" aria-label="切換技術指標週期"></div>
   <div class="panel tablePanel">
@@ -401,9 +547,10 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
    <div id="list"></div>
   </div>
  </section>
- <section class="panel simulator" id="sim">
+ <section class="panel simulator" hidden id="sim" aria-label="模擬交易">
   <div class="darkHead"><h2><svg class="ico"><use href="#trade"/></svg>模擬交易</h2><span id="simCoin" class="chip"></span></div>
   <div class="form">
+   <div class="simInputs">
    <div class="seg direction" role="group" aria-label="模擬方向"><button id="long" aria-pressed="true"><svg class="ico"><use href="#rise"/></svg>做多</button><button id="short" aria-pressed="false"><svg class="ico"><use href="#fall"/></svg>做空</button></div>
    <div class="fields">
     <label>投入保證金<div class="box"><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="100"><span>USDT</span></div></label>
@@ -417,6 +564,7 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
     <label>停損價（選填）<div class="box"><input id="stop" type="number" inputmode="decimal" min="0" step="any" placeholder="USDT"></div></label>
    </div>
    <div class="fee"><label for="fee">單邊手續費</label><div><input type="number" id="fee" min="0" max="5" step="any" inputmode="decimal" value="0.05"> %</div></div>
+   </div><div class="simResults">
    <div id="estimate" aria-live="polite"></div>
    <details id="ladder" class="fine"><summary>比較不同價位的損益</summary><div id="ladderBody"></div><p>淨損益包含進出場費用，未模擬強制平倉。若損失超過保證金，實際持倉可能已先被平倉。</p></details>
    <div id="tradeWarning" role="status"></div><div id="riskWarning" hidden></div>
@@ -428,10 +576,10 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
     <p>假設以填入的價格成交，未計資金費、滑價、維持保證金或交易所強平規則。若試算損失接近保證金，實際持倉可能更早被強制平倉。現貨與合約報價可能不同。</p>
     <p>模擬倉位只存在這台裝置。持倉以最新報價估值，目標與停損供試算，需手動模擬平倉，不會自動成交。不同分頁請勿重複操作。</p>
    </details>
+   </div>
   </div>
  </section>
- </div>
- <section id="research">
+ <section hidden id="research" aria-label="AI 解析">
   <div class="sectionRow"><h2><svg class="ico"><use href="#chip"/></svg>AI 趨勢解析</h2><span class="context"></span></div>
   <div id="researchBar"><div id="rtimes" class="seg" role="group" aria-label="切換解析週期"></div><button id="askTop" class="outline"><svg class="ico"><use href="#chat"/></svg>ChatGPT</button></div>
   <div id="insight"></div>
@@ -441,7 +589,38 @@ textarea{display:block;resize:vertical;width:100%;background:#f4f8fc;border:1px 
    <button class="primary" id="explain">詢問 ChatGPT</button>
   </div>
  </section>
- <footer><span>Pulse · 3.1</span><span>幣安現貨 · 台北時間 · 僅供研究與模擬</span></footer>
+ <section hidden id="news" aria-labelledby="newsTitle">
+  <div class="newsTop">
+   <div><h1 id="newsTitle"><svg class="ico"><use href="#globe"/></svg>全球加密貨幣新聞</h1>
+    <div class="small" id="newsStatus" role="status">載入公開資訊中…</div></div>
+   <label class="searchBox"><svg class="ico"><use href="#search"/></svg><input type="search" id="searchNews" placeholder="搜尋幣種、關鍵字或來源" aria-label="搜尋新聞"></label>
+  </div>
+  <div class="seg" id="categories" role="group" aria-label="新聞分類">
+   <button data-kind="all" aria-pressed="true">全部</button>
+   <button data-kind="world" aria-pressed="false">國際新聞</button>
+   <button data-kind="local" aria-pressed="false">繁中新聞</button>
+   <button data-kind="notice" aria-pressed="false">交易所公告</button>
+  </div>
+  <div class="newsControls">
+   <div class="newsTopics" role="group" aria-label="主題篩選">
+    <button data-topic="btc" aria-pressed="false">BTC</button>
+    <button data-topic="eth" aria-pressed="false">ETH</button>
+    <button data-topic="law" aria-pressed="false">政策監管</button>
+    <button data-topic="security" aria-pressed="false">安全事件</button>
+   </div>
+   <span class="small" id="newsCount" aria-live="polite"></span>
+  </div>
+  <div id="newsNotice" role="status" hidden></div>
+  <div id="newsList" aria-busy="false"></div>
+  <button class="outline" id="moreNews" hidden>顯示更多</button>
+  <details class="fine" id="newsInfo">
+   <summary>新聞來源與翻譯說明</summary>
+   <p>彙整近 14 天的媒體標題、公開摘要與交易所公告，依刊登時間排序。停留本頁時每 10 分鐘檢查更新，也可按右上角重新整理。來源可能延遲，公告請以官方原文為準。</p>
+   <p>部分媒體透過 RSS2JSON 讀取。按「翻成繁中」時，會將該則公開標題和摘要交給 MyMemory 翻譯。「全文翻譯」會使用 Google 翻譯開啟來源網頁。翻譯服務有使用額度限制，兩者都不會帶入持倉或試算內容。機器翻譯可能有誤，部分原站可能限制全文翻譯。</p>
+   <div id="newsSources"></div>
+  </details>
+ </section>
+ <footer><span>Pulse · 3.2</span><span id="footNote">幣安現貨 · 台北時間 · 僅供研究與模擬</span></footer>
 </main>
 <dialog id="chatDialog" aria-labelledby="chatTitle">
  <div class="sectionRow"><h2 id="chatTitle">詢問 ChatGPT</h2><button class="iconBtn" data-close aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button></div>
@@ -1068,14 +1247,322 @@ function hookChat(){
  $('help').onclick=()=>$('rules').showModal()
 }
 
+// Public news is loaded only on the news page. No account details or portfolio data are used.
+const NEWS_INTERVAL=10*60*1000,NEWS_DAY=86400000,NEWS_BATCH=12;
+const NEWS_FEEDS=[
+ {id:'block',name:'The Block',mark:'TB',url:'https://www.theblock.co/rss.xml',host:'www.theblock.co',lang:'en',via:'rss2json'},
+ {id:'cd',name:'CoinDesk',mark:'CD',url:'https://www.coindesk.com/arc/outboundfeeds/rss/',host:'www.coindesk.com',lang:'en',via:'rss2json'},
+ {id:'ct',name:'Cointelegraph',mark:'CT',url:'https://cointelegraph.com/rss',host:'cointelegraph.com',lang:'en',via:'rss2json'},
+ {id:'dc',name:'Decrypt',mark:'D',url:'https://decrypt.co/feed',host:'decrypt.co',lang:'en',via:'rss2json'},
+ {id:'jp',name:'CoinPost',mark:'CP',url:'https://coinpost.jp/?feed=rss2',host:'coinpost.jp',lang:'ja',via:'rss2json'},
+ {id:'bc',name:'Bitcoin.com',mark:'B',url:'https://news.bitcoin.com/feed/',host:'news.bitcoin.com',lang:'en',via:'rss'},
+ {id:'tw',name:'動區動趨',mark:'動',url:'https://www.blocktempo.com/feed/',host:'www.blocktempo.com',lang:'zh-Hant',via:'rss'},
+ {id:'bn',name:'Binance',mark:'BN',url:'https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=10',host:'www.binance.com',lang:'en',via:'binance'},
+ {id:'bb',name:'Bybit',mark:'BY',url:'https://api.bybit.com/v5/announcements/index?locale=zh-TW&limit=20',host:'announcements.bybit.com',lang:'zh-Hant',via:'bybit'}
+];
+const NEWS_TOPICS={
+ btc:/\b(?:btc|bitcoin|xbt|satoshi|bitcoins)\b|比特幣|比特币|ビットコイン|中本聰/i,
+ eth:/\b(?:eth|ethereum|ether|vitalik|buterin)\b|以太|以坊|イーサリアム|ヴィタリック/i,
+ law:/\b(?:sec|cftc|court|bill|law|lawsuit|policy|regula\w+|legislat\w+|government|senate|congress|sanctions?|fed)\b|監管|監督|規管|政策|法規|法院|立法|法案|監理|規制|金管會|聯準會|政府/i,
+ security:/hack(?:ed|ers?|ing)?\b|scam|fraud|exploit|vulnerab|attack|stolen|security|phishing|theft|駭客|漏洞|安全|被盜|攻擊|詐騙|竊取|風險|量子|セキュリティ|ハッキング|流出/i
+};
+const news={busy:false,lastAttempt:0,loaded:false,kind:'all',topic:'',term:'',limit:NEWS_BATCH,rows:[],feeds:new Map(),fail:new Set(),translated:new Map(),translating:new Set(),issues:new Map(),original:new Set()};
+const newsCacheKey='pulse.news.v1',translationKey='pulse.translations.v1';
+const langName={en:'英文',ja:'日文','zh-Hant':'繁中'};
+function cleanNews(value){
+ if(typeof value!=='string')return '';
+ // Treat feed content and translation results as text. No article HTML is inserted in the page.
+ const safe=value.slice(0,14000).replace(/<[^>]*>/g,' ').replace(/</g,'&lt;');
+ const area=document.createElement('textarea');area.innerHTML=safe;
+ return area.value.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()
+}
+function normalizedNews(src,x,now){
+ try{
+  const link=new URL(x.url);
+  if(link.protocol!=='https:'||link.hostname!==src.host||link.username||link.password||link.port||link.href.length>1500)return null;
+  link.hash='';
+  for(const key of [...link.searchParams.keys()])if(/^utm_|^fbclid$|^gclid$/i.test(key))link.searchParams.delete(key);
+  const timestamp=Number(x.ts);
+  if(!Number.isFinite(timestamp)||timestamp>now+5*60000||timestamp<now-14*NEWS_DAY)return null;
+  const title=cleanNews(x.title).slice(0,250);
+  if(!title||/^(?:sponsored|press release|廣編|業配)\s*[:：]/i.test(title))return null;
+  let summary=cleanNews(x.summary).replace(/〈.*〉這篇文章最早發佈於.*$/,'').replace(/\[\s*…\s*\]/g,'…').trim();
+  if(summary===title)summary='';
+  const kind=src.via==='bybit'||src.via==='binance'?'notice':src.lang==='zh-Hant'?'local':'world';
+  const lang=src.lang==='zh-Hant'&&!/[\u3400-\u9fff]/.test(title+summary)?'en':src.lang;
+  const limit=lang==='en'?250:110;
+  if(summary.length>limit)summary=summary.slice(0,limit).replace(lang==='en'?/\s+\S*$/:/\s+$/,'')+'…';
+  return {id:src.id,ts:timestamp,url:link.href,title,summary,kind,lang}
+ }catch{return null}
+}
+async function publicText(url,timeout){
+ const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),timeout);
+ try{
+  const r=await fetch(url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  if(!r.ok)throw Error('source unavailable');
+  const raw=await r.text();if(raw.length>2000000)throw Error('feed too large');
+  return raw
+ }finally{clearTimeout(stop)}
+}
+function feedItems(src,raw){
+ let rows=[];
+ if(src.via==='rss'){
+  if(/<!DOCTYPE|<!ENTITY/i.test(raw))throw Error('invalid XML');
+  const doc=new DOMParser().parseFromString(raw,'application/xml');
+  if(doc.querySelector('parsererror'))throw Error('invalid XML');
+  rows=[...doc.getElementsByTagName('item')].slice(0,24).map(item=>{
+   const field=key=>item.getElementsByTagName(key)[0]?.textContent?.trim()||'';
+   return {title:field('title'),summary:field('description'),url:field('link'),ts:Date.parse(field('pubDate'))}
+  })
+ }else{
+  const data=JSON.parse(raw);
+  if(src.via==='rss2json'){
+   if(data.status!=='ok'||!Array.isArray(data.items))throw Error('invalid feed');
+   rows=data.items.slice(0,24).map(x=>({title:x.title,summary:x.description,url:x.link,
+    ts:Date.parse(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(x.pubDate)?x.pubDate.replace(' ','T')+'Z':x.pubDate)}))
+  }else if(src.via==='binance'){
+   for(const c of data.data.catalogs){
+    if(![48,49,51,157,161].includes(c.catalogId))continue;
+    for(const x of c.articles){
+     if(!/^[a-f0-9]{32}$/i.test(x.code))continue;
+     rows.push({title:x.title,summary:'',url:'https://www.binance.com/en/support/announcement/detail/'+x.code,ts:x.releaseDate})
+    }
+   }
+  }else if(src.via==='bybit'){
+   rows=data.result.list.filter(x=>['maintenance_updates','new_crypto','delistings','latest_bybit_news'].includes(x.type?.key)).map(x=>({title:x.title,summary:x.description,url:x.url,ts:x.publishTime}))
+  }
+ }
+ const now=Date.now();
+ return rows.map(x=>normalizedNews(src,x,now)).filter(Boolean).sort((a,b)=>b.ts-a.ts).slice(0,24)
+}
+async function getNewsSource(src){
+ const url=src.via==='rss2json'?'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(src.url):src.url;
+ const rows=feedItems(src,await publicText(url,9500));
+ if(!rows.length)throw Error('empty feed');
+ return {at:Date.now(),rows}
+}
+function readNewsCache(){
+ news.loaded=true;
+ const disk=loadLocal(newsCacheKey,{}),now=Date.now();
+ for(const src of NEWS_FEEDS){
+  const b=disk?.[src.id];
+  if(!Array.isArray(b?.rows)||!Number.isFinite(b.at)||b.at>now||now-b.at>NEWS_DAY)continue;
+  const rows=b.rows.slice(0,24).map(x=>normalizedNews(src,x,now)).filter(Boolean);
+  if(rows.length)news.feeds.set(src.id,{at:b.at,rows})
+ }
+ const dictionary=loadLocal(translationKey,[]);
+ if(Array.isArray(dictionary))for(const x of dictionary.slice(-100)){
+  if(typeof x?.key==='string'&&typeof x?.title==='string'&&typeof x?.summary==='string')news.translated.set(x.key,x)
+ }
+}
+function mergeNews(){
+ const seen=new Set(),titles=new Set();
+ news.rows=[...news.feeds.values()].flatMap(b=>b.rows).sort((a,b)=>b.ts-a.ts).filter(row=>{
+  const key=row.title.toLowerCase().replace(/[\s.,，。:：｜|！？!?]/g,'');
+  if(row.ts<Date.now()-14*NEWS_DAY||!key||titles.has(key)||seen.has(row.url))return false;
+  titles.add(key);seen.add(row.url);return true
+ })
+}
+async function ensureNews(force=false){
+ if(news.busy||document.hidden)return;
+ if(!news.loaded){readNewsCache();mergeNews()}
+ const now=Date.now();
+ if(!force&&now-news.lastAttempt<NEWS_INTERVAL&&news.lastAttempt)return;
+ if(!force&&news.feeds.size===NEWS_FEEDS.length){
+  const oldest=Math.min(...[...news.feeds.values()].map(x=>x.at));
+  if(now-oldest<NEWS_INTERVAL){news.lastAttempt=oldest;drawNews();return}
+ }
+ news.busy=true;news.lastAttempt=now;news.fail.clear();refreshLabel();drawNews(true);
+ const cold=!news.rows.length;let pendingDraw;
+ // Update sources independently so a failed or blocked feed cannot blank the others.
+ await Promise.all(NEWS_FEEDS.map(async src=>{
+  try{
+   const b=await getNewsSource(src);
+   news.feeds.set(src.id,b);
+   if(cold&&!pendingDraw)pendingDraw=setTimeout(()=>{pendingDraw=0;mergeNews();drawNews(true)},180)
+  }catch{
+   news.fail.add(src.id);
+   if(now-(news.feeds.get(src.id)?.at||0)>NEWS_DAY)news.feeds.delete(src.id)
+  }
+ }));
+ clearTimeout(pendingDraw);news.busy=false;mergeNews();
+ saveLocal(newsCacheKey,Object.fromEntries(news.feeds));refreshLabel();drawNews(true);
+ if(force&&currentPage==='news'&&news.fail.size===0)notify('新聞已更新 · '+when(Date.now(),'clock'))
+}
+function articleKey(item){return item.url+'|'+item.title+'|'+item.summary}
+function visibleStories(){
+ const q=news.term.trim().toLocaleLowerCase(),filter=NEWS_TOPICS[news.topic];
+ const alias=/^(btc|比特幣|bitcoin)$/i.test(q)?NEWS_TOPICS.btc:/^(eth|以太幣|以太坊|ethereum)$/i.test(q)?NEWS_TOPICS.eth:null;
+ return news.rows.filter(r=>{
+  if(news.kind!=='all'&&r.kind!==news.kind)return false;
+  const other=news.translated.get(articleKey(r));
+  const whole=[r.title,r.summary,other?.title,other?.summary].join(' ');
+  if(filter&&!filter.test(whole))return false;
+  return !q||(alias&&alias.test(whole))||(whole+' '+NEWS_FEEDS.find(s=>s.id===r.id).name).toLocaleLowerCase().includes(q)
+ })
+}
+function nodeText(tag,style,txt){
+ const el=document.createElement(tag);el.className=style;if(txt!==undefined)el.textContent=txt;return el
+}
+function outside(text,link,style=''){
+ const el=nodeText('a',style,text);el.href=link;el.rel='noopener noreferrer';el.target='_blank';return el
+}
+function translatedUrl(r,full=true){
+ if(full)return 'https://translate.google.com/translate?sl='+r.lang+'&tl=zh-TW&u='+encodeURIComponent(r.url);
+ return 'https://translate.google.com/?sl='+r.lang+'&tl=zh-TW&text='+encodeURIComponent(r.title+'\n'+r.summary)+'&op=translate'
+}
+function snippetChunks(text){
+ // MyMemory accepts 500 UTF-8 bytes at a time. Keep multi-byte characters intact.
+ const enc=new TextEncoder(),out=[];
+ let part='';
+ for(const c of text){
+  if(enc.encode(part+c).length>475){out.push(part);part=''}
+  part+=c
+ }
+ if(part)out.push(part);
+ return out
+}
+async function translateExcerpt(text,from){
+ const result=[];
+ for(const chunk of snippetChunks(text)){
+  const u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair='+encodeURIComponent(from+'|zh-TW');
+  const j=JSON.parse(await publicText(u,10000));
+  if(+j.responseStatus!==200||j.quotaFinished===true||!j.responseData?.translatedText)throw Error('translation unavailable');
+  const value=cleanNews(j.responseData.translatedText);
+  if(!value||/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(value))throw Error('translation unavailable');
+  result.push(value)
+ }
+ return result.join('')
+}
+async function changeTranslation(r){
+ const key=articleKey(r);
+ if(news.translating.has(key))return;
+ if(news.translated.has(key)){
+  if(news.original.has(key))news.original.delete(key);else news.original.add(key);
+  updateStory(r);return
+ }
+ news.translating.add(key);news.issues.delete(key);updateStory(r);
+ try{
+  const title=await translateExcerpt(r.title,r.lang);
+  const summary=await translateExcerpt(r.summary,r.lang);
+  if(!/[\u3400-\u9fff]/.test(title+summary))throw Error('missing Chinese text');
+  news.translated.set(key,{key,title,summary});
+  saveLocal(translationKey,[...news.translated.values()].slice(-100))
+ }catch{news.issues.set(key,true)}
+ finally{news.translating.delete(key);updateStory(r)}
+}
+function storyCard(item){
+ const src=NEWS_FEEDS.find(s=>s.id===item.id),key=articleKey(item);
+ const article=nodeText('article','panel story '+item.kind);
+ article.dataset.item=item.url;
+ const head=nodeText('div','storyHead');
+ const brand=nodeText('span','publisher',src.name),mark=nodeText('span','publisherIcon',src.mark);
+ mark.setAttribute('aria-hidden','true');brand.prepend(mark);
+ const time=nodeText('time','',when(item.ts));time.dateTime=new Date(item.ts).toISOString();
+ time.title=when(item.ts,'year')+' 台北時間';
+ const pill=nodeText('span','kindLabel',item.kind==='notice'?'公告':langName[item.lang]);
+ head.append(brand,pill,time);
+ if(news.fail.has(src.id))head.append(nodeText('span','cached','快取'));
+ const tx=!news.original.has(key)&&news.translated.get(key);
+ const title=nodeText('h2','storyTitle');
+ title.lang=tx?'zh-Hant':item.lang;title.append(outside(tx?tx.title:item.title,item.url));
+ article.append(head,title);
+ const summary=tx?tx.summary:item.summary;
+ if(summary){const summaryEl=nodeText('p','storySummary',summary);summaryEl.lang=title.lang;article.append(summaryEl)}
+ const tools=nodeText('div','storyTools');
+ if(item.lang!=='zh-Hant'){
+  const busy=news.translating.has(key),toggle=nodeText('button','translateBtn');
+  toggle.type='button';toggle.disabled=busy;toggle.setAttribute('aria-pressed',!!tx);
+  toggle.innerHTML=icon('language');
+  toggle.append(busy?'翻譯中…':tx?'顯示原文':'翻成繁中');
+  toggle.onclick=()=>changeTranslation(item);
+  if(tx)article.append(nodeText('small','translationTag','機器翻譯 · '+langName[item.lang]+'轉繁中'));
+  if(news.issues.has(key)){
+   const error=nodeText('p','translationError','暫時無法在頁內翻譯。');
+   error.append(outside('改用 Google 翻譯',translatedUrl(item,false)));article.append(error)
+  }
+  tools.append(toggle,outside('全文翻譯',translatedUrl(item)))
+ }
+ tools.append(outside(item.kind==='notice'?'官方公告':'閱讀原文',item.url,'sourceLink'));
+ article.append(tools);return article
+}
+function updateStory(item){
+ const current=news.rows.find(row=>row.url===item.url);
+ if(!current||articleKey(current)!==articleKey(item))return;
+ const old=[...$('newsList').children].find(article=>article.dataset.item===item.url);
+ if(!old)return;
+ const focused=old.contains(document.activeElement),next=storyCard(item);
+ old.replaceWith(next);
+ if(focused&&!news.translating.has(articleKey(item)))next.querySelector('button')?.focus({preventScroll:true})
+}
+function drawNews(preserve=false){
+ const shown=visibleStories(),list=$('newsList'),updated=[...news.feeds.values()].map(b=>b.at);
+ const count=NEWS_FEEDS.filter(src=>news.feeds.has(src.id)&&!news.fail.has(src.id)).length;
+ const hasOld=NEWS_FEEDS.some(f=>news.fail.has(f.id)&&news.feeds.has(f.id));
+ const status=news.busy?'正在更新各地來源…':!updated.length||count===0?'目前無法連線':count+' 個來源 · '+when(Math.max(...updated),'clock')+' 更新';
+ $('newsStatus').textContent=status+' · 台北時間';
+ $('newsCount').textContent=shown.length+' 則';
+ $('newsNotice').hidden=!news.fail.size||news.busy;
+ $('newsNotice').textContent=(news.fail.size===NEWS_FEEDS.length?'所有來源':news.fail.size+' 個來源')+'暫時無法更新。'+(hasOld?'已標出快取內容，請留意刊登日期。':'請稍後再試。');
+ list.setAttribute('aria-busy',news.busy);
+ // Keep the same headline in view as newer reports move ahead of it.
+ const reading=preserve&&currentPage==='news'&&scrollY>0;
+ const anchor=reading&&[...list.children].find(el=>el.dataset.item&&el.getBoundingClientRect().bottom>65);
+ const top=anchor&&anchor.getBoundingClientRect().top;
+ const anchorIndex=anchor?shown.findIndex(item=>item.url===anchor.dataset.item):-1;
+ if(anchorIndex>=news.limit)news.limit=Math.min(shown.length,anchorIndex+NEWS_BATCH);
+ const focus=preserve&&list.contains(document.activeElement)?document.activeElement:null;
+ const focusUrl=focus?.closest('article')?.dataset.item;
+ const focusIndex=focusUrl?[...focus.closest('article').querySelectorAll('a,button')].indexOf(focus):-1;
+ list.replaceChildren(...shown.slice(0,news.limit).map(storyCard));
+ if(!shown.length){
+  const message=news.busy?'正在取得新聞…':!news.rows.length?'新聞暫時無法載入，請稍後重新整理。':'沒有符合的新聞，試試其他條件。';
+  const box=nodeText('div','panel empty',message);
+  if(!news.busy){
+   const retry=nodeText('button','outline',news.rows.length?'清除篩選':'重新取得');
+   retry.onclick=()=>{if(!news.rows.length){ensureNews(true);return}
+    news.kind='all';news.topic='';news.term='';$('searchNews').value='';filterNews()};
+   box.append(retry)
+  }
+  list.append(box)
+ }
+ $('moreNews').hidden=shown.length<=news.limit;
+ $('moreNews').textContent='顯示更多（還有 '+Math.max(0,shown.length-news.limit)+' 則）';
+ if(anchorIndex>=0)window.scrollBy(0,list.children[anchorIndex].getBoundingClientRect().top-top);
+ if(focusIndex>=0)[...list.children].find(el=>el.dataset.item===focusUrl)?.querySelectorAll('a,button')[focusIndex]?.focus({preventScroll:true});
+ $('newsSources').replaceChildren(...NEWS_FEEDS.map(src=>{
+  const d=nodeText('div','flex'),b=news.feeds.get(src.id);
+  d.append(nodeText('b','',src.name),nodeText('span','',b?(news.fail.has(src.id)?'快取 ':'取得 ')+when(b.at):news.busy?'讀取中':'無法更新'));
+  return d
+ }))
+}
+function filterNews(){
+ news.limit=NEWS_BATCH;
+ for(const b of $('categories').children)b.setAttribute('aria-pressed',b.dataset.kind===news.kind);
+ for(const b of document.querySelectorAll('[data-topic]'))b.setAttribute('aria-pressed',b.dataset.topic===news.topic);
+ drawNews()
+}
+function hookNews(){
+ $('categories').onclick=e=>{if(e.target.dataset.kind){news.kind=e.target.dataset.kind;filterNews()}};
+ for(const b of document.querySelectorAll('[data-topic]'))b.onclick=()=>{news.topic=news.topic===b.dataset.topic?'':b.dataset.topic;filterNews()};
+ $('searchNews').oninput=e=>{news.term=e.target.value;filterNews()};
+ $('moreNews').onclick=()=>{news.limit+=NEWS_BATCH;drawNews()};
+ window.addEventListener('online',()=>{if(currentPage==='news'&&news.fail.size)ensureNews(true)})
+}
+
 // Market data are never keyed by a generic "last price". A delayed response keeps its original symbol.
+const pages=['market','indicators','sim','research','news'];
+const pageNames={market:'行情',indicators:'技術指標',sim:'模擬交易',research:'AI 解析',news:'新聞消息'};
+let currentPage='market';
 const $=id=>document.getElementById(id);
 const icon=id=>'<svg class="ico" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const flag=s=>'<span class="flag '+cls(s)+'">'+icon(s>0?'rise':s<0?'fall':'eye')+dirName(s)+'</span>';
 function loadLocal(key,def){try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}}
 function saveLocal(key,x){try{localStorage.setItem(key,JSON.stringify(x));return true}catch{return false}}
 const defaultSubscriptions=()=>({'30m':['BTCUSDT','ETHUSDT'],'1h':[],'4h':[],'1d':[]});
-const subsFromDisk=loadLocal('subs',defaultSubscriptions());
+const savedSubscriptions=loadLocal('subs',null);
+let subscriptionsConfigured=!!savedSubscriptions;
+const subsFromDisk=savedSubscriptions||defaultSubscriptions();
 let subs=Object.fromEntries(TFS.map(({k})=>[k,SYMBOLS.filter(s=>Array.isArray(subsFromDisk[k])&&subsFromDisk[k].some(v=>(v==='TONUSDT'?'GRAMUSDT':v)===s))]));
 let symbol='BTCUSDT',tab='30m',signals={},subscriptionTab='30m',draftSubs,toastTimeout;
 const klines={},ticks={},failed={},notified={},pending=new Map(),watchedJobs=new Map();
@@ -1116,7 +1603,7 @@ function accept(sym,d,at){
 function connect(){
  clearTimeout(retryTimer);
  if(socket){socket.onclose=null;socket.onmessage=null;socket.close();socket=null}
- if(document.hidden||!window.WebSocket)return;
+ if(document.hidden||currentPage==='news'||!window.WebSocket)return;
  const who=symbol,id=session;
  try{
   const ws=new WebSocket('wss://data-stream.binance.vision/ws/'+who.toLowerCase()+'@miniTicker');
@@ -1131,7 +1618,7 @@ function connect(){
 let pauseUntil=0;
 async function poll(force=false){
  const who=symbol,id=session,start=Date.now();
- if(document.hidden||netInProgress||start<pauseUntil||(!force&&start-(ticks[who]?.at||0)<900))return;
+ if(document.hidden||currentPage==='news'||netInProgress||start<pauseUntil||(!force&&start-(ticks[who]?.at||0)<900))return;
  netInProgress=true;
  try{
   const d=await readAPI('ticker/24hr?symbol='+who,3000);
@@ -1166,7 +1653,11 @@ function paintQuote(){
   $('price').title='最新成交價（USDT），顏色依較前次報價的漲跌變動';
   if(!seeded)takePrice(q.c)
  }
- markPosition();paintPlot();liveDistance();if($('ladder').open)drawLadder()
+ $('pageQuote').textContent=el.textContent;
+ $('pageQuote').className=el.className;
+ if(currentPage==='sim'){markPosition();if($('ladder').open)drawLadder()}
+ if(currentPage==='market')paintPlot();
+ if(currentPage==='research')liveDistance()
 }
 function validateBars(d,t){
  if(!Array.isArray(d)||d.length<62)throw Error('not enough bars');
@@ -1199,12 +1690,12 @@ function alertFor(sym,t){
  const id=sym+t.k+$('live').checked,old=notified[id];notified[id]=r.s;
  if(old===undefined||old===r.s)return;
  const msg=sym+' · '+t.n+' 轉為'+dirName(r.s);
- notify(msg);
+ if(currentPage!=='news')notify(msg);
  try{if(Notification.permission==='granted')new Notification('Pulse 趨勢提醒',{body:msg})}catch{}
 }
 function checkSubscriptions(){
  // Run at most three extra subscription requests at a time.
- if(watchedJobs.size||Date.now()<pauseUntil||document.hidden)return;
+ if(watchedJobs.size||Date.now()<pauseUntil||document.hidden||(currentPage==='news'&&!subscriptionsConfigured))return;
  const queue=TFS.flatMap(t=>subs[t.k].filter(sym=>sym!==symbol).map(sym=>[sym,t]));
  async function run(i){
   while(queue.length&&!document.hidden&&Date.now()>=pauseUntil){
@@ -1221,13 +1712,13 @@ async function refresh(manual=false){
  if(!manual&&manualRun)return;
  if(Date.now()<pauseUntil){if(manual)notify('交易所限制請求頻率，稍後自動重試。');return}
  const who=symbol,token=++refreshToken;
- if(manual){manualRun=true;$('reload').disabled=true;$('reload').querySelector('span').textContent='更新中';poll(true)}
+ if(manual){manualRun=true;refreshLabel();poll(true)}
  lastBarCheck=Date.now();
  await Promise.all(TFS.map(t=>getBars(who,t)));
  if(token!==refreshToken||who!==symbol)return;
- manualRun=false;$('reload').disabled=false;$('reload').querySelector('span').textContent='重新整理';
+ manualRun=false;refreshLabel();
  render();for(const t of TFS)alertFor(who,t);checkSubscriptions();
- if(manual)notify(Object.values(signals).every(Boolean)?'四個週期已更新 · '+when(Date.now(),'clock'):'部分週期未能更新，稍後自動重試')
+ if(manual&&currentPage!=='news')notify(Object.values(signals).every(Boolean)?'四個週期已更新 · '+when(Date.now(),'clock'):'部分週期未能更新，稍後自動重試')
 }
 function emptyNote(){return failed[symbol+tab]?'無法取得最新 K 線，請稍後重新整理。':'讀取 '+symbol+' 的 '+tfName(tab)+' 行情…'}
 function render(){
@@ -1257,14 +1748,17 @@ function switchTo(sym){
  if(session)remember();
  $('ladder').open=false;
  symbol=sym;session++;refreshToken++;manualRun=false;netInProgress=false;quoteIssue=false;
- $('reload').disabled=false;$('reload').querySelector('span').textContent='重新整理';
- $('symbol').value=sym;
+ refreshLabel();
+ $('pair').value=$('symbol').value=sym;
  const name=sym.slice(0,-4),[long,logo,color]=ASSETS[name];
  $('tickerName').innerHTML=name+'<span> / USDT</span>';
  $('assetName').textContent=long;$('coinIcon').textContent=logo;$('coinIcon').style.background=color;
- document.title=name+' / USDT · Pulse 趨勢終端';
+ $('pageSymbol').innerHTML=$('tickerName').innerHTML;
+ $('pageIcon').textContent=logo;$('pageIcon').style.background=color;
+ pageTitle();
  $('promptText').value='';$('chatLink').href='https://chatgpt.com/';$('toast').hidden=true;
- displayedQuote=null;signals={};hideHover();restore();paintQuote();render();connect();poll(true);refresh()
+ displayedQuote=null;signals={};hideHover();restore();paintQuote();render();connect();
+ if(currentPage!=='news'){poll(true);refresh()}else checkSubscriptions()
 }
 function selectTab(k){
  if(!TFS.some(t=>t.k===k))return;
@@ -1288,53 +1782,104 @@ function hookSubscriptions(){
  };
  $('reset').onclick=()=>{draftSubs=defaultSubscriptions();drawSubscriptions()};
  $('saveSubs').onclick=()=>{
-  subs=draftSubs;const saved=saveLocal('subs',subs);$('subscriptions').close();
+  subs=draftSubs;subscriptionsConfigured=true;const saved=saveLocal('subs',subs);$('subscriptions').close();
   for(const k in notified)delete notified[k];
   try{if(window.Notification&&Notification.permission==='default'&&Object.values(subs).some(a=>a.length))Notification.requestPermission().catch(()=>{})}catch{}
   notify(saved?'已儲存訂閱，開啟頁面時檢查。':'僅本次瀏覽有效。');refresh()
  }
 }
-function jump(id){
- $(id).scrollIntoView({block:'start'});
- if(id==='sim'&&innerWidth>920){
-  $('sim').classList.remove('flash');void $('sim').offsetWidth;$('sim').classList.add('flash');
-  $('margin').focus({preventScroll:true})
- }
- for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('chosen',a.hash==='#'+id)
+function refreshLabel(){
+ const working=currentPage==='news'?news.busy:manualRun;
+ $('reload').disabled=working;
+ $('reload').querySelector('span').textContent=working?'更新中':'重新整理';
+ $('reload').setAttribute('aria-label',currentPage==='news'?'重新整理新聞消息':'重新整理行情與指標')
 }
-function syncNav(){
- const links=[...document.querySelectorAll('#nav a')];
- const map=links.map(a=>({a,y:$(a.hash.slice(1)).getBoundingClientRect().top})).sort((a,b)=>a.y-b.y);
- let active=map.filter(x=>x.y<Math.min(155,innerHeight*.25)).at(-1)||map[0];
- if(innerWidth>920&&active.a.hash==='#sim'&&!$('sim').contains(document.activeElement))active=map.find(x=>x.a.hash==='#market');
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=end(map);
- for(const {a} of map)a.classList.toggle('chosen',active.a===a)
+function pageTitle(){
+ document.title=(currentPage==='news'?'全球加密貨幣新聞':symbol.slice(0,-4)+' / USDT · '+pageNames[currentPage])+' · Pulse'
+}
+function pageFromUrl(){
+ const name=location.hash.slice(1);
+ return pages.includes(name)?name:'market'
+}
+function jump(id,save=true){
+ if(!pages.includes(id))return;
+ const last=currentPage;
+ currentPage=id;
+ if(save&&location.hash!=='#'+id){
+  try{history.pushState(null,'','#'+id)}catch{location.hash=id}
+ }
+ for(const name of pages)$(name).hidden=name!==id;
+ for(const link of document.querySelectorAll('#nav a')){
+  const on=link.hash==='#'+id;
+  link.classList.toggle('chosen',on);
+  if(on)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')
+ }
+ const reading=id==='news',trade=id==='sim';
+ $('instrumentBar').hidden=reading||id==='market';
+ $('pageQuote').hidden=!trade;
+ $('linkState').hidden=$('sub').hidden=reading;
+ $('edition').textContent=reading?'新聞中心':'市場終端';
+ $('footNote').textContent=reading?'台北時間 · 請核對原始報導與公告':'幣安現貨 · 台北時間 · 僅供研究與模擬';
+ $('content').dataset.page=id;
+ const mode=$('live').closest('label');
+ if(id==='market')$('market').querySelector('.sectionRow').append(mode);
+ if(id==='indicators'||id==='research')$('instrumentBar').append(mode);
+ mode.hidden=trade||reading;
+ $('toast').hidden=true;hideHover();pageTitle();refreshLabel();
+ if(reading){
+  if(last!=='news')connect();
+  ensureNews();
+ }else{
+  if(last==='news'){
+   connect();poll(true);
+   refresh()
+  }
+  paintQuote();render();
+  if(trade)drawPositions();
+ }
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+ if(save){
+  $(id).setAttribute('tabindex','-1');
+  $(id).focus({preventScroll:true})
+ }
+}
+function navigate(e){
+ if(e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();jump(e.currentTarget.hash.slice(1))
 }
 function init(){
- $('symbol').innerHTML=SYMBOLS.map(s=>'<option value="'+s+'">'+s+(s==='GRAMUSDT'?'（原 TON）':'')+'</option>').join('');
+ $('pair').innerHTML=$('symbol').innerHTML=SYMBOLS.map(s=>'<option value="'+s+'">'+s+(s==='GRAMUSDT'?'（原 TON）':'')+'</option>').join('');
  $('itimes').innerHTML=TFS.map((t,i)=>`<button data-tf="${t.k}">${i<2?'短線':'長線'} ${t.n}</button>`).join('');
  $('rtimes').innerHTML=$('times').innerHTML=TFS.map(t=>`<button data-tf="${t.k}">${t.n}</button>`).join('');
  $('cards').innerHTML=TFS.map(t=>`<button class="signal" id="card${t.k}" data-tf="${t.k}"></button>`).join('');
- $('symbol').onchange=e=>switchTo(e.target.value);
+ $('pair').onchange=$('symbol').onchange=e=>switchTo(e.target.value);
  $('itimes').onclick=$('rtimes').onclick=$('times').onclick=$('cards').onclick=e=>{const k=e.target.closest('[data-tf]')?.dataset.tf;if(k)selectTab(k)};
  $('live').onchange=()=>{render();refresh()};
- $('reload').onclick=()=>refresh(true);
+ $('reload').onclick=()=>currentPage==='news'?ensureNews(true):refresh(true);
  for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close();
- for(const a of document.querySelectorAll('#nav a'))a.onclick=e=>{e.preventDefault();jump(a.hash.slice(1))};
- document.addEventListener('focusin',syncNav);
- window.addEventListener('scroll',syncNav,{passive:true});
- hookChart();hookTrade();hookChat();hookSubscriptions();switchTo(symbol);
+ for(const a of document.querySelectorAll('#nav a,.brand'))a.onclick=navigate;
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ const route=()=>{const id=pageFromUrl();if(id!==currentPage)jump(id,false)};
+ window.addEventListener('popstate',route);
+ window.addEventListener('hashchange',route);
+ currentPage=pageFromUrl();
+ hookChart();hookTrade();hookChat();hookSubscriptions();hookNews();switchTo(symbol);jump(currentPage,false);
  setInterval(()=>{
   if(document.hidden)return;
-  paintQuote();poll();
   const now=Date.now();
+  if(currentPage==='news'){
+   if(now-news.lastAttempt>=NEWS_INTERVAL)ensureNews();
+   if(now-lastBarCheck>=15000&&now>=pauseUntil){checkSubscriptions();lastBarCheck=now}
+   return
+  }
+  paintQuote();poll();
   if(now>=pauseUntil&&(now-lastBarCheck>=15000||Math.floor(now/1800000)!==Math.floor(lastBarCheck/1800000)))refresh()
  },1000);
  document.addEventListener('visibilitychange',()=>{
   connect();
-  if(!document.hidden){paintQuote();poll(true);refresh()}
+  if(!document.hidden){if(currentPage==='news')ensureNews();else{paintQuote();poll(true);refresh()}}
  });
- window.addEventListener('pageshow',e=>{if(e.persisted){paintQuote();poll(true);refresh()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted){if(currentPage==='news')ensureNews();else{paintQuote();poll(true);refresh()}}});
 }
 init()
 
