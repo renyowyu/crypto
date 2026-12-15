@@ -141,7 +141,7 @@ function result(sym,tf){
   let rows=klines[sym+tf];if(!rows)return null;
   if(!$('live').checked)rows=rows.filter(r=>r.close<Date.now());
   if(rows.length<35)return null;
-  const list=analyze(rows,tf);return{list,s:overall(list),t:end(rows).t};
+  const list=analyze(rows,tf);return{list,s:overall(list),t:end(rows).close+1};
 }
 let busy=false;
 async function refresh(){
@@ -167,7 +167,7 @@ function time(t){return new Date(t).toLocaleString('zh-TW',{month:'2-digit',day:
 function render(){
   summary();
   $('cards').innerHTML=TFS.map(t=>{const r=result(symbol,t.k);
-    return `<button class="card" data-tf="${t.k}"><span class="tag">${t.t} (${t.n})</span><b class="${r?cls(r.s):'flat'}">${r?label(r.s):'--'}</b><small>${r?time(r.t):failed[symbol+t.k]?'讀取失敗':'讀取中'}</small></button>`}).join('');
+    return `<button class="card" data-tf="${t.k}"><span class="tag">${t.t} (${t.n})</span><b class="${r?cls(r.s):'flat'}">${r?label(r.s):'--'}</b><small>${r?(r.t>Date.now()?'未收盤，'+time(r.t)+' 收':time(r.t)+' 起'):failed[symbol+t.k]?'讀取失敗':'讀取中'}</small></button>`}).join('');
   $('tabs').innerHTML=TFS.map(t=>`<button data-tf="${t.k}" class="${t.k===tab?'on':''}">${t.t}指標 (${t.n})</button>`).join('');
   const r=result(symbol,tab);
   $('list').innerHTML=r?r.list.map(x=>`<div class="row"><div>${x.name}<small>${x.val}</small></div><div class="${cls(x.s)}">${label(x.s)}</div></div>`).join(''):'<div class="row">暫無資料</div>';
