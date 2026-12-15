@@ -42,14 +42,14 @@ select{font-size:20px;font-weight:700}
 .out{white-space:pre-wrap;font-size:14px;line-height:1.7;margin-top:10px}
 .ai summary{font-size:13px;color:#666;margin-top:10px;cursor:pointer}
 #toast{position:fixed;top:12px;left:16px;right:16px;max-width:490px;margin:auto;background:#111;color:#fff;padding:12px;border-radius:10px;display:none;white-space:pre-line}
-#pairbar{display:flex;gap:8px;margin-top:14px}#pairbar button{flex:1;padding:10px 0;background:#f5f6f8;border-radius:10px;font-size:14px}#pairbar b{margin-left:4px}.card.selected{box-shadow:inset 0 0 0 1.5px #111}
+.card.selected{box-shadow:inset 0 0 0 1.5px #111}
 #insight{border:1px solid #dce1eb;border-radius:14px;padding:14px;margin:14px 0;background:linear-gradient(125deg,#f1f5ff,#fff)}#insight p,details p{font-size:14px;line-height:1.65;margin:6px 0;color:#3d4757}#insight small{color:#57647a}#insight strong{font-size:16px}summary{cursor:pointer}#rules{font-size:14px;padding:10px 0}.row>div:first-child{min-width:0;overflow-wrap:anywhere}.row>div:last-child{white-space:nowrap}
 @media(max-width:400px){header .btn{padding:8px;font-size:13px}select{font-size:16px;min-width:0}.coins button{font-size:12px;padding:10px 0}}
 </style>
 </head>
 <body>
 <header><select id="symbol" aria-label="幣種"></select><button class="btn" id="reload">↻ 重新整理</button><button class="btn" id="sub">訂閱</button></header>
-<div id="pairbar"><button id="BTC">BTC <b>—</b></button><button id="ETH">ETH <b>—</b></button></div>
+
 <div id="price">--</div><div id="chg">--</div><div id="status">連線中…</div>
 <div class="cards" id="cards"></div>
 <div class="tabs" id="tabs"></div>
@@ -214,19 +214,11 @@ function connect(){
   ws.onmessage=e=>{const d=JSON.parse(e.data).data;lastMsg=Date.now();ticks[d.s]={c:+d.c,o:+d.o,at:lastMsg};if(d.s===symbol)showPrice()};
   ws.onclose=()=>setTimeout(connect,3000);
 }
-for(const s of ['BTC','ETH'])$(s).onclick=()=>{$('symbol').value=s+'USDT';$('symbol').onchange({target:$('symbol')})};
-function paint(){
- for(const s of ['BTC','ETH']){
- const k=ticks[s+'USDT'],el=$(s).querySelector('b');
- el.textContent=k&&Date.now()-k.at<6000?f(k.c):'—';
- if(k&&k.c!==+el.dataset.p){el.className=!el.dataset.p?'':k.c>+el.dataset.p?'up':'down';el.dataset.p=k.c}
- }
- showPrice()
-}
+function paint(){showPrice()}
 let polling=false;
 async function poll(force=false){
  if(polling||document.hidden)return;
- const want=[...new Set([symbol,'BTCUSDT','ETHUSDT'])].filter(s=>force||!ticks[s]||Date.now()-ticks[s].at>950);
+ const want=[symbol].filter(s=>force||!ticks[s]||Date.now()-ticks[s].at>950);
  if(!want.length)return;
  polling=true;
  try{
